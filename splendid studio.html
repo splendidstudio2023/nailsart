@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Splendid Studio </title>
+<style>
+:root {
+--bg-color: #F7F3EF;
+--card-bg: #FFFFFF;
+--text-main: #5C4A40;
+--text-light: #9A8A7F;
+--accent-color: #D4C5B9;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+background-color: var(--bg-color);
+color: var(--text-main);
+font-family: 'Helvetica Neue', Helvetica, 'PingFang TC', 'LiHei Pro', 'Hiragino Sans GB', 'Microsoft JhengHei', sans-serif;
+margin: 0; padding: 0; padding-bottom: 100px;
+line-height: 1.6; word-break: keep-all; -webkit-font-smoothing: antialiased;
+}
+
+.header { text-align: center; padding: 35px 20px 15px; }
+.header h1 { margin: 0; font-size: 22px; font-weight: 500; letter-spacing: 2px; }
+.header p { margin: 5px 0 0; font-size: 12px; color: var(--text-light); }
+
+.tabs-container {
+position: sticky; top: 0; z-index: 100; padding: 10px 15px;
+background: rgba(247, 243, 239, 0.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.tabs { display: flex; background-color: rgba(255, 255, 255, 0.5); border-radius: 30px; padding: 3px; }
+.tab-btn {
+flex: 1; background: transparent; border: none; color: var(--text-light);
+font-size: 13px; padding: 8px 0; border-radius: 25px; cursor: pointer;
+transition: all 0.3s ease; font-weight: 500;
+}
+.tab-btn.active { background-color: var(--card-bg); color: var(--text-main); box-shadow: 0 2px 8px rgba(92, 74, 64, 0.08); }
+
+.content-container { padding: 15px; }
+.tab-content {
+display: none; background: var(--card-bg); border-radius: 20px; padding: 25px 20px;
+box-shadow: 0 10px 30px rgba(189, 175, 163, 0.15); animation: fadeIn 0.4s ease;
+}
+.tab-content.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+h2 { font-size: 17px; margin-top: 0; margin-bottom: 20px; text-align: center; font-weight: 600; color: var(--text-main); }
+.artist-title { background-color: var(--bg-color); display: inline-block; padding: 2px 12px; border-radius: 12px; font-size: 13px; font-weight: 600; margin-bottom: 12px; }
+
+ul { list-style: none; padding: 0; margin: 0 0 25px 0; }
+li { margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px dashed var(--accent-color); }
+li:last-child { border-bottom: none; }
+
+.price-item { display: flex; justify-content: space-between; align-items: center; }
+.price-name { font-weight: 600; font-size: 15px; }
+.price-amount { font-weight: bold; }
+.price-desc { font-size: 12px; color: var(--text-light); display: block; margin-top: 2px; }
+
+.qa-item { margin-bottom: 18px; }
+.question { font-weight: 600; color: var(--text-main); display: block; margin-bottom: 4px; }
+.answer { font-size: 13px; color: var(--text-light); display: block; line-height: 1.5; white-space: pre-wrap; }
+
+.action-btn {
+display: block; width: 100%; background-color: var(--text-main); color: #fff;
+text-align: center; padding: 14px; border-radius: 12px; text-decoration: none;
+font-size: 16px; font-weight: 500; margin-top: 15px;
+}
+
+.notice-list li { font-size: 13px; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<div class="header">
+<h1>Splendid Studio</h1>
+<p>ネイルアート</p>
+</div>
+
+<div class="tabs-container">
+<div class="tabs">
+<button class="tab-btn active" onclick="openTab(event, 'price')">價目表</button>
+<button class="tab-btn" onclick="openTab(event, 'qa')">Q&A</button>
+<button class="tab-btn" onclick="openTab(event, 'notice')">須知</button>
+<button class="tab-btn" onclick="openTab(event, 'booking')">預約</button>
+</div>
+</div>
+
+<div class="content-container">
+
+<div id="price" class="tab-content active">
+<h2>— 手足凝膠 —</h2>
+
+<div class="artist-section">
+<span class="artist-title">美甲師 柔 Rou</span>
+<ul>
+<li>
+<div class="price-item"><span class="price-name">單色凝膠</span><span class="price-amount">$ 600</span></div>
+<span class="price-desc">可免費跳 2 色，多一色 +$50。</span>
+</li>
+<li>
+<div class="price-item"><span class="price-name">貓眼 / 鏡面</span><span class="price-amount">$ 650</span></div>
+<span class="price-desc">包含底色。</span>
+</li>
+<li>
+<div class="price-item"><span class="price-name">帶圖造型設計</span><span class="price-amount">$ 750 up</span></div>
+</li>
+<li>
+<div class="price-item"><span class="price-name">延甲服務</span><span class="price-amount">$ 70 / 隻</span></div>
+<span class="price-desc">※ 柔 Rou 延甲上限為 5 隻。</span>
+</li>
+</ul>
+</div>
+
+<div class="artist-section">
+<span class="artist-title">美甲師 劭 Sao</span>
+<ul>
+<li>
+<div class="price-item"><span class="price-name">單色凝膠</span><span class="price-amount">$ 550</span></div>
+</li>
+<li>
+<div class="price-item"><span class="price-name">貓眼 / 鏡面</span><span class="price-amount">$ 600</span></div>
+</li>
+<li>
+<div class="price-item"><span class="price-name">法式 / 漸層</span><span class="price-amount">$ 650</span></div>
+</li>
+<li>
+<div class="price-item"><span class="price-name">帶圖造型設計</span><span class="price-amount">$ 650 up</span></div>
+</li>
+<li>
+<div class="price-item"><span class="price-name">延甲服務</span><span class="price-amount">$ 70 / 隻</span></div>
+<span class="price-desc">※ 劭 Sao 延甲上限為 3 隻。</span>
+</li>
+</ul>
+</div>
+
+<div class="artist-section">
+<span class="artist-title">卸甲與修補服務</span>
+<ul>
+<li>
+<div class="price-item"><span class="price-name">卸甲續做</span><span class="price-amount">$ 150</span></div>
+<span class="price-desc">不分本他店。</span>
+</li>
+<li>
+<div class="price-item"><span class="price-name">卸大鑽 / 立體飾品</span><span class="price-amount">+ $ 50</span></div>
+<span class="price-desc">不限隻數。</span>
+</li>
+<li>
+<div class="price-item"><span class="price-name">本店純卸甲</span><span class="price-amount">$ 300</span></div>
+<span class="price-desc">含長度修剪、硬甲油、指緣油。無前置保養、無提供他店純卸。</span>
+</li>
+<li>
+<div class="price-item"><span class="price-name">補裂甲服務</span><span class="price-amount">$ 50 / 隻</span></div>
+</li>
+</ul>
+</div>
+
+<p style="font-size: 11px; color: var(--text-light); text-align: center; margin-top: 10px; line-height: 1.4;">
+* 僅「凝膠服務」包含加厚建構與前置保養<br>
+* 卸甲、延甲、補裂甲等單項服務均不含保養
+</p>
+</div>
+
+<div id="qa" class="tab-content">
+<h2>— Common Questions —</h2>
+<div class="qa-item">
+<span class="question">Q: 工作室地址？</span>
+<span class="answer">台中市南區復興路一段207巷17-30號1樓</span>
+</div>
+<div class="qa-item">
+<span class="question">Q: 何時開放預約呢？</span>
+<span class="answer">每月25日 22:00 開放預約下個月。</span>
+</div>
+<div class="qa-item">
+<span class="question">Q: 如何查閱可預約的時間？</span>
+<span class="answer">點選 LINE 選單中的「預約時間」。</span>
+</div>
+<div class="qa-item">
+<span class="question">Q: 附近如何停車？</span>
+<span class="answer">機車可停門口(騎樓)附近；汽車需找路邊停車格，最近停車場請搜尋「Times 台中復興北路停車場」。</span>
+</div>
+<div class="qa-item">
+<span class="question">Q: 附近大眾運輸工具？</span>
+<span class="answer">公車：搭至「勤工派出所」下車，步行 2-3 分鐘。
+捷運：綠線「大慶站」出站，步行約 10 分鐘。</span>
+</div>
+<div class="qa-item">
+<span class="question">Q: 操作時間？</span>
+<span class="answer">單色 2 小時 / 造型 2-3.5 小時 / 卸甲 30 分-1 小時。</span>
+</div>
+<div class="qa-item">
+<span class="question">Q: 付款方式有哪些呢？</span>
+<span class="answer">可轉帳、付現金。</span>
+</div>
+<div class="qa-item">
+<span class="question">Q: 曾參與集點活動如何兌換？</span>
+<span class="answer">未滿 5 點者依 1 點 $30 折抵以此類推 (限 2026/12/31 前)，可一次消費用完。純卸甲不參與。</span>
+</div>
+</div>
+
+<div id="notice" class="tab-content">
+<h2>— Booking Notice —</h2>
+<ul class="notice-list">
+<li><strong>重要聲明：</strong> 完美主義者、趕時間者請直接繞道。</li>
+<li><strong>服務限制：</strong> 拒接病甲、啃咬甲、崁甲、足部圓形甲、手足疾病、同行、DIY自學者、急約、態度質疑者。</li>
+<li><strong>專業分工：</strong> 兩位美甲師時段與價目不同，請參考作品後再預約。</li>
+<li><strong>預約流程：</strong> 預約需回傳參考圖片並線上完成討論才算成功。3 小時內未傳圖即釋出時段不另提醒。</li>
+<li><strong>預約規範：</strong> 一位時段服務一位客人，無法代約。手+足需預約連續時段或分開日期。</li>
+<li><strong>施作限制：</strong> 劭 Sao 延甲上限 3 隻 / 柔 Rou 延甲上限 5 隻。</li>
+<li><strong>環境維護：</strong> 工作空間有限，請勿攜伴、寵物及孩童。垃圾須自行處理。</li>
+<li><strong>保留時間：</strong> 預約保留 15 分鐘。逾時 10 分鐘將視情況調整款式，超過 15 分鐘取消服務。</li>
+<li><strong>售後服務：</strong> 凝膠享 7 日免費修補服務 (非人為)；7 日後酌收費用。</li>
+<li><strong>最終權利：</strong> Splendid Studio 保有最終解釋權與拒絕服務之權利。</li>
+</ul>
+</div>
+
+<div id="booking" class="tab-content">
+<h2>— How to Book —</h2>
+<ul style="margin-bottom: 20px;">
+<li><strong>Step 1：</strong> 加入官方 LINE 帳號。</li>
+<li><strong>Step 2：</strong> 告知日期、時間與項目 (附圖片)。提醒可提供多個時段減少訊息往返。</li>
+<li><strong>Step 3：</strong> 以收到「預約完成」訊息為準，未收到不代表成功。</li>
+</ul>
+<a href="https://lin.ee/j82w91v" class="action-btn">立即預約 (LINE)</a>
+</div>
+
+</div>
+
+<script>
+function openTab(evt, tabName) {
+  var i, tabcontent, tablinks;
+  tabcontent = document.getElementsByClassName("tab-content");
+  for (i = 0; i < tabcontent.length; i++) {
+    tabcontent[i].style.display = "none";
+    tabcontent[i].classList.remove("active");
+  }
+  tablinks = document.getElementsByClassName("tab-btn");
+  for (i = 0; i < tablinks.length; i++) {
+    tablinks[i].classList.remove("active");
+  }
+  document.getElementById(tabName).style.display = "block";
+  setTimeout(function(){ document.getElementById(tabName).classList.add("active"); }, 10);
+  evt.currentTarget.classList.add("active");
+}
+</script>
+
+</body>
+</html>
